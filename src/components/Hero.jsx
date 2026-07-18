@@ -4,7 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 gsap.registerPlugin(ScrollTrigger)
 
-function Hero() {
+function Hero({ isReady = false }) {
   const sectionRef = useRef(null)
   const brandRef = useRef(null)
   const titleRef = useRef(null)
@@ -17,6 +17,8 @@ function Hero() {
   const overlayRef = useRef(null)
 
   useLayoutEffect(() => {
+    if (!isReady) return
+
     const ctx = gsap.context(() => {
       const cards = cardsRef.current?.querySelectorAll('.theme_border') ?? []
       const buttons = buttonsRef.current?.querySelectorAll('button') ?? []
@@ -181,7 +183,7 @@ function Hero() {
     }, sectionRef)
 
     return () => ctx.revert()
-  }, [])
+  }, [isReady])
 
   return (
     <section
