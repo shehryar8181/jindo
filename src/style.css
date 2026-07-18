@@ -9,6 +9,60 @@ body {
     height: 100%;
     width: 100%;
     font-family: 'Montserrat', sans-serif !important;
+    overflow: hidden;
+}
+
+html.lenis,
+html.lenis body {
+    height: auto;
+}
+
+.lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+    overflow: hidden;
+}
+
+.hero-intro-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 50;
+    background: #000;
+    pointer-events: none;
+    transform-origin: top center;
+}
+
+.hero-nft-wrap {
+    width: 35vw;
+    z-index: 2;
+    will-change: transform, opacity;
+}
+
+.hero-nft-wrap .hero-center-img {
+    width: 100%;
+    display: block;
+}
+
+.hero-shine,
+.about-glow,
+.img-one,
+.last-nft-img,
+.roadmap-img,
+.daily-card {
+    will-change: transform, opacity;
+}
+
+.theme_border,
+.token-stat,
+.utility-card {
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
 }
 
 :root {
@@ -138,8 +192,12 @@ p {
         margin-bottom: .9vw;
     }
 
-    .hero-center-img {
+    .hero-nft-wrap {
         width: 35vw;
+    }
+
+    .hero-nft-wrap .hero-center-img {
+        width: 100%;
     }
 
     .button-container {
@@ -439,11 +497,16 @@ p {
             margin-bottom: 15px;
         }
 
-        .hero-center-img {
+        .hero-nft-wrap {
             width: 100%;
             top: 55% !important;
+            bottom: auto !important;
             left: 50% !important;
             transform: translate(-50%, -50%) !important;
+        }
+
+        .hero-nft-wrap .hero-center-img {
+            width: 100%;
         }
 
         .button-container {
